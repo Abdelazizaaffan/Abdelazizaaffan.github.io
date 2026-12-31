@@ -28,6 +28,19 @@
     document.querySelectorAll('main > section[id]').forEach(function (s) { obs.observe(s); });
   }
 
+  // Les blocs sortent de la brume quand ils entrent dans l'ecran, une seule fois.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var blocs = document.querySelectorAll('main > section:not(.hero) > .cadre > :not(.projet), .projet > *');
+    var voir = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('net');
+        voir.unobserve(e.target);
+      });
+    }, { threshold: 0 });
+    blocs.forEach(function (b) { b.classList.add('brume'); voir.observe(b); });
+  }
+
   // Ouverture directe du fichier sur l'ordinateur : viser index.html au lieu du dossier.
   var langue = document.querySelector('.langue');
   var cible = langue.getAttribute('href');
