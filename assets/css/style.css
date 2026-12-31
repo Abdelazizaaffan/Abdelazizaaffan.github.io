@@ -21,9 +21,8 @@ section>.cadre{position:relative;z-index:1}
 /* Brume entre les sections : les fonds se fondent, et deux nappes bleutees glissent lentement */
 main{overflow-x:clip}
 .gris{background:linear-gradient(#fff,var(--clair) 200px,var(--clair) calc(100% - 200px),#fff)}
-main>section:not(.hero)::before{content:"";position:absolute;z-index:0;left:-12%;right:-12%;top:-95px;height:190px;pointer-events:none;filter:blur(26px);
-background:radial-gradient(34% 46% at 24% 50%,rgba(66,189,235,.34),transparent 72%),radial-gradient(40% 40% at 68% 46%,rgba(23,104,164,.2),transparent 72%),radial-gradient(60% 34% at 48% 60%,rgba(211,222,233,.9),transparent 76%)}
-main>#apropos::before{display:none}
+main>section:not(.hero)::before{content:"";position:absolute;z-index:0;left:-12%;right:-12%;top:-120px;height:240px;pointer-events:none;filter:blur(34px);
+background:radial-gradient(38% 44% at 22% 52%,rgba(66,189,235,.27),transparent 74%),radial-gradient(44% 40% at 72% 46%,rgba(23,104,164,.17),transparent 74%),radial-gradient(70% 36% at 48% 58%,rgba(205,219,233,.85),transparent 78%)}
 h1,h2,h3,h4{color:var(--nuit);line-height:1.2;text-wrap:balance}
 h2{font-size:clamp(1.9rem,1.4rem + 1.8vw,2.6rem);letter-spacing:-.022em;color:var(--bleu);margin-bottom:36px}
 h2::after{content:"";display:block;width:64px;height:4px;margin-top:16px;background:var(--cyan)}
@@ -57,7 +56,7 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 .menu{display:none;font:inherit;color:var(--nuit);background:none;border:1px solid #8FA3BB;border-radius:4px;padding:8px 16px;min-height:44px;cursor:pointer}
 
 /* Accueil : le panneau clair va jusqu'au bord droit, comme sur la couverture du portfolio */
-.hero{padding:0;border-bottom:1px solid var(--trait);overflow:hidden}
+.hero{padding:0;overflow:hidden}
 .hero .cadre{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:stretch}
 .intro{padding:64px 0 72px}
 .portrait{position:relative;width:212px;aspect-ratio:1;margin-bottom:30px}
@@ -68,9 +67,12 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 .hero h1{font-size:clamp(2.5rem,1.5rem + 3.2vw,4rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:12px}
 .hero .titre{font-size:clamp(1.2rem,1rem + .8vw,1.6rem);font-weight:650;color:var(--bleu);margin-bottom:20px}
 .hero .texte{max-width:52ch}
-.schema{position:relative;display:grid;align-items:center;padding:48px 0 48px 56px;background:var(--clair);border-left:4px solid var(--cyan)}
-.schema::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:50vw;background:var(--clair)}
-.schema svg{width:100%;max-width:440px;margin-inline:auto}
+.schema{position:relative;display:grid;align-items:center;padding:48px 0 96px 56px}
+/* Le panneau sort du blanc a gauche et y retourne en bas ; une nappe verticale remplace le trait */
+.schema::after{content:"";position:absolute;z-index:0;top:0;bottom:0;left:-70px;right:-50vw;background:linear-gradient(90deg,rgba(239,244,249,0),var(--clair) 210px);-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent);mask-image:linear-gradient(#000 calc(100% - 190px),transparent)}
+.schema::before{content:"";position:absolute;z-index:1;top:-4%;bottom:6%;left:-95px;width:170px;pointer-events:none;filter:blur(30px);
+background:radial-gradient(44% 34% at 50% 28%,rgba(66,189,235,.36),transparent 74%),radial-gradient(42% 36% at 54% 68%,rgba(23,104,164,.2),transparent 74%),radial-gradient(38% 56% at 48% 50%,rgba(205,219,233,.85),transparent 78%)}
+.schema svg{position:relative;z-index:2;width:100%;max-width:440px;margin-inline:auto}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 .bouton{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:1.5px solid var(--bleu);border-radius:4px;color:var(--bleu);font-weight:600;text-decoration:none;overflow-wrap:anywhere;transition:background-color .15s,color .15s}
 .bouton:hover{background:var(--clair);color:var(--bleu)}
@@ -94,6 +96,8 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 .portrait::after{animation:respirer 7s ease-in-out infinite}
 .portrait img{animation:apparaitre 1.1s ease-out both}
 main>section:not(.hero)::before{animation:glisser 18s ease-in-out infinite alternate}
+.schema::before{animation:monter 16s ease-in-out infinite alternate}
+@keyframes monter{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
 @keyframes tourner{to{transform:rotate(1turn)}}
 @keyframes flotter{50%{transform:translateY(-7px)}}
 @keyframes respirer{50%{opacity:.55;transform:scale(1.06)}}
@@ -205,8 +209,10 @@ section{padding:76px 0}
 .hero .cadre{gap:0}
 .intro{padding:40px 0 44px}
 .portrait{width:172px}
-.schema{margin-inline:-20px;padding:36px 20px;border-left:0;border-top:4px solid var(--cyan)}
-.schema::after{display:none}
+.schema{margin-inline:-20px;padding:84px 20px 96px}
+.schema::after{left:0;right:0;background:linear-gradient(rgba(239,244,249,0),var(--clair) 150px)}
+.schema::before{top:-50px;bottom:auto;left:-10%;width:120%;height:150px;
+background:radial-gradient(36% 46% at 24% 50%,rgba(66,189,235,.3),transparent 74%),radial-gradient(42% 42% at 72% 48%,rgba(23,104,164,.18),transparent 74%),radial-gradient(66% 38% at 48% 56%,rgba(205,219,233,.85),transparent 78%)}
 .schema svg{max-width:320px}
 .deux{gap:24px}
 .poste{grid-template-columns:1fr}
