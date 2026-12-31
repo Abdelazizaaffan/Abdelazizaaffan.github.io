@@ -15,8 +15,15 @@ a:hover{color:var(--nuit)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:2px}
 img,svg{display:block;max-width:100%;height:auto}
 .cadre{width:min(1160px,100% - 48px);margin-inline:auto}
-section{padding:96px 0}
-.gris{background:var(--clair)}
+section{position:relative;padding:112px 0}
+section>.cadre{position:relative;z-index:1}
+
+/* Brume entre les sections : les fonds se fondent, et deux nappes bleutees glissent lentement */
+main{overflow-x:clip}
+.gris{background:linear-gradient(#fff,var(--clair) 200px,var(--clair) calc(100% - 200px),#fff)}
+main>section:not(.hero)::before{content:"";position:absolute;z-index:0;left:-12%;right:-12%;top:-95px;height:190px;pointer-events:none;filter:blur(26px);
+background:radial-gradient(34% 46% at 24% 50%,rgba(66,189,235,.34),transparent 72%),radial-gradient(40% 40% at 68% 46%,rgba(23,104,164,.2),transparent 72%),radial-gradient(60% 34% at 48% 60%,rgba(211,222,233,.9),transparent 76%)}
+main>#apropos::before{display:none}
 h1,h2,h3,h4{color:var(--nuit);line-height:1.2;text-wrap:balance}
 h2{font-size:clamp(1.9rem,1.4rem + 1.8vw,2.6rem);letter-spacing:-.022em;color:var(--bleu);margin-bottom:36px}
 h2::after{content:"";display:block;width:64px;height:4px;margin-top:16px;background:var(--cyan)}
@@ -53,7 +60,11 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 .hero{padding:0;border-bottom:1px solid var(--trait);overflow:hidden}
 .hero .cadre{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:stretch}
 .intro{padding:64px 0 72px}
-.hero img{width:168px;height:168px;border-radius:50%;border:3px solid var(--cyan);padding:4px;margin-bottom:28px}
+.portrait{position:relative;width:212px;aspect-ratio:1;margin-bottom:30px}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--cyan),var(--bleu) 30%,#D3EBF8 55%,var(--cyan))}
+.portrait::after{content:"";position:absolute;inset:-26px;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(66,189,235,.42),transparent 70%);filter:blur(10px)}
+.intro{position:relative;z-index:0}
+.portrait img{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;border:5px solid #fff;object-fit:cover}
 .hero h1{font-size:clamp(2.5rem,1.5rem + 3.2vw,4rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:12px}
 .hero .titre{font-size:clamp(1.2rem,1rem + .8vw,1.6rem);font-weight:650;color:var(--bleu);margin-bottom:20px}
 .hero .texte{max-width:52ch}
@@ -76,6 +87,23 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* Photo : elle sort du flou, puis l'anneau tourne lentement */
+@media (prefers-reduced-motion:no-preference){
+.portrait{animation:flotter 7s ease-in-out 1.2s infinite}
+.portrait::before{animation:tourner 12s linear infinite}
+.portrait::after{animation:respirer 7s ease-in-out infinite}
+.portrait img{animation:apparaitre 1.1s ease-out both}
+main>section:not(.hero)::before{animation:glisser 18s ease-in-out infinite alternate}
+@keyframes tourner{to{transform:rotate(1turn)}}
+@keyframes flotter{50%{transform:translateY(-7px)}}
+@keyframes respirer{50%{opacity:.55;transform:scale(1.06)}}
+@keyframes apparaitre{from{opacity:.4;filter:blur(16px);transform:scale(.94)}}
+@keyframes glisser{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+/* Les blocs sortent de la brume au defilement. La classe .brume est posee par main.js : sans JavaScript, tout reste visible. */
+.brume{opacity:.3;filter:blur(8px);transform:translateY(22px);transition:opacity .7s ease-out,filter .7s ease-out,transform .7s ease-out}
+.brume.net{opacity:1;filter:none;transform:none}
+}
+
 /* Formation et experiences : ligne de temps */
 .ligne{display:grid;grid-template-columns:118px 1fr;gap:0 20px;margin-bottom:0}
 .ligne>div{border-left:3px solid var(--cyan);padding:0 0 22px 20px}
@@ -85,7 +113,7 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 .poste:last-child>div{padding-bottom:4px}
 .poste .date{margin:0;text-align:right}
 .poste h3{line-height:1.35;margin-bottom:2px}
-.poste p:last-child{margin-bottom:0}.poste .lieu{margin-bottom:8px}.poste a{display:inline-block;padding:4px 0}
+.poste p:last-child{margin-bottom:0}.poste .lieu{margin-bottom:8px}.poste ul{margin-bottom:10px}.poste a{display:inline-block;padding:4px 0}
 
 /* Competences */
 .legende{line-height:2.05;margin-bottom:32px}
@@ -117,6 +145,10 @@ figcaption{font-size:.95rem;color:var(--doux);margin-top:12px}
 .faits dt{font-size:.95rem;line-height:1.4;color:var(--doux)}
 .faits dd{font-size:1.65rem;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--bleu);white-space:nowrap}
 .outils{font-weight:500;color:var(--doux)}
+.lots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 28px}
+.lots>div{background:var(--clair);border-top:4px solid var(--cyan);border-radius:0 0 6px 6px;padding:20px 22px}
+.lots dt{font-weight:650;color:var(--bleu);margin-bottom:6px}
+.suite{margin-top:44px}
 .inter{font-size:1.6rem;margin:64px 0 24px}
 .court{padding:40px 48px;margin-bottom:24px}
 .court>div p:last-child{margin-bottom:0}
@@ -132,6 +164,7 @@ td:first-child{font-weight:600;color:var(--nuit)}
 .methode{list-style:none;counter-reset:m;margin-bottom:16px}
 .methode li{counter-increment:m;padding-left:48px;margin-bottom:16px}
 .methode li::before{content:counter(m);top:0;width:30px;height:30px;border-radius:50%;background:var(--bleu);color:#fff;font-weight:650;font-size:.95rem;line-height:30px;text-align:center}
+.methode .suivante::before{background:#fff;color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}
 .normes>div{display:grid;grid-template-columns:136px 1fr;gap:16px;border-bottom:1px solid var(--trait);padding:10px 0}
 .normes dt{font-weight:650;color:var(--bleu)}
 
@@ -144,7 +177,8 @@ td:first-child{font-weight:600;color:var(--nuit)}
 .docs span{color:var(--doux);font-size:.95rem;white-space:nowrap}
 
 /* Contact */
-.nuit{background:var(--bleu);color:#fff}
+.nuit{background:linear-gradient(#fff,var(--bleu) 190px);color:#fff;padding-top:236px}
+.nuit::before{top:-40px!important}
 .nuit h2{color:#fff;margin-bottom:20px}
 .nuit .bouton{border-color:#fff;color:#fff}
 .nuit .bouton:hover{background:#10507F}
@@ -163,13 +197,14 @@ td:first-child{font-weight:600;color:var(--nuit)}
 .schema{padding-left:32px}
 }
 @media (max-width:760px){
-section{padding:64px 0}
+section{padding:76px 0}
+.nuit{padding-top:210px}
 .cadre{width:calc(100% - 40px)}
 .hero{padding:0}
 .hero .cadre,.deux,.docs,.groupes{grid-template-columns:1fr}
 .hero .cadre{gap:0}
 .intro{padding:40px 0 44px}
-.hero img{width:136px;height:136px}
+.portrait{width:172px}
 .schema{margin-inline:-20px;padding:36px 20px;border-left:0;border-top:4px solid var(--cyan)}
 .schema::after{display:none}
 .schema svg{max-width:320px}
@@ -178,8 +213,8 @@ section{padding:64px 0}
 .poste .date{text-align:left;border-left:3px solid var(--cyan);padding-left:20px}
 .poste>div{padding-left:20px}
 .projet,.court{padding:28px 20px;margin-inline:-8px}
-.faits{grid-template-columns:1fr}
+.faits,.lots{grid-template-columns:1fr}
 .faits>div{padding:12px 20px}
 }
 @media (max-width:520px){table{min-width:0;font-size:.9rem}th,td{padding-right:12px;white-space:normal}th:last-child,td:last-child{padding-right:0}.ligne{grid-template-columns:1fr}.ligne .date{border-left:3px solid var(--cyan);padding-left:20px}.groupes>div{padding:22px 20px 14px}.docs a{padding:16px 18px}}
-@media print{.entete,.actions,#documents{display:none}section{padding:20px 0}}
+@media print{.brume{opacity:1!important;filter:none!important;transform:none!important}.entete,.actions,#documents{display:none}section{padding:20px 0}}
