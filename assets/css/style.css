@@ -21,7 +21,7 @@ section>.cadre{position:relative;z-index:1}
 /* Brume entre les sections : les fonds se fondent, et deux nappes bleutees glissent lentement */
 main{overflow-x:clip}
 .gris{background:linear-gradient(#fff,var(--clair) 200px,var(--clair) calc(100% - 200px),#fff)}
-main>section:not(.hero)::before{content:"";position:absolute;z-index:0;left:-12%;right:-12%;top:-120px;height:240px;pointer-events:none;filter:blur(34px);
+main>section:not(.hero)::before{content:"";position:absolute;z-index:0;left:-12%;right:-12%;top:-70px;height:140px;pointer-events:none;filter:blur(20px);
 background:radial-gradient(38% 44% at 22% 52%,rgba(66,189,235,.27),transparent 74%),radial-gradient(44% 40% at 72% 46%,rgba(23,104,164,.17),transparent 74%),radial-gradient(70% 36% at 48% 58%,rgba(205,219,233,.85),transparent 78%)}
 h1,h2,h3,h4{color:var(--nuit);line-height:1.2;text-wrap:balance}
 h2{font-size:clamp(1.9rem,1.4rem + 1.8vw,2.6rem);letter-spacing:-.022em;color:var(--bleu);margin-bottom:36px}
@@ -70,7 +70,7 @@ li::before{content:"";position:absolute;left:0;top:.76em;width:10px;height:2px;b
 .schema{position:relative;display:grid;align-items:center;padding:48px 0 96px 56px}
 /* Le panneau sort du blanc a gauche et y retourne en bas ; une nappe verticale remplace le trait */
 .schema::after{content:"";position:absolute;z-index:0;top:0;bottom:0;left:-70px;right:-50vw;background:linear-gradient(90deg,rgba(239,244,249,0),var(--clair) 210px);-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent);mask-image:linear-gradient(#000 calc(100% - 190px),transparent)}
-.schema::before{content:"";position:absolute;z-index:1;top:-4%;bottom:6%;left:-95px;width:170px;pointer-events:none;filter:blur(30px);
+.schema::before{content:"";position:absolute;z-index:1;top:-4%;bottom:6%;left:-58px;width:96px;pointer-events:none;filter:blur(18px);
 background:radial-gradient(44% 34% at 50% 28%,rgba(66,189,235,.36),transparent 74%),radial-gradient(42% 36% at 54% 68%,rgba(23,104,164,.2),transparent 74%),radial-gradient(38% 56% at 48% 50%,rgba(205,219,233,.85),transparent 78%)}
 .schema svg{position:relative;z-index:2;width:100%;max-width:440px;margin-inline:auto}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
@@ -181,8 +181,8 @@ td:first-child{font-weight:600;color:var(--nuit)}
 .docs span{color:var(--doux);font-size:.95rem;white-space:nowrap}
 
 /* Contact */
-.nuit{background:linear-gradient(#fff,var(--bleu) 190px);color:#fff;padding-top:236px}
-.nuit::before{top:-40px!important}
+.nuit{background:linear-gradient(#fff,var(--bleu) 130px);color:#fff;padding-top:180px}
+.nuit::before{top:-30px!important}
 .nuit h2{color:#fff;margin-bottom:20px}
 .nuit .bouton{border-color:#fff;color:#fff}
 .nuit .bouton:hover{background:#10507F}
@@ -202,7 +202,7 @@ td:first-child{font-weight:600;color:var(--nuit)}
 }
 @media (max-width:760px){
 section{padding:76px 0}
-.nuit{padding-top:210px}
+.nuit{padding-top:165px}
 .cadre{width:calc(100% - 40px)}
 .hero{padding:0}
 .hero .cadre,.deux,.docs,.groupes{grid-template-columns:1fr}
@@ -211,7 +211,7 @@ section{padding:76px 0}
 .portrait{width:172px}
 .schema{margin-inline:-20px;padding:84px 20px 96px}
 .schema::after{left:0;right:0;background:linear-gradient(rgba(239,244,249,0),var(--clair) 150px)}
-.schema::before{top:-50px;bottom:auto;left:-10%;width:120%;height:150px;
+.schema::before{top:-30px;bottom:auto;left:-10%;width:120%;height:96px;
 background:radial-gradient(36% 46% at 24% 50%,rgba(66,189,235,.3),transparent 74%),radial-gradient(42% 42% at 72% 48%,rgba(23,104,164,.18),transparent 74%),radial-gradient(66% 38% at 48% 56%,rgba(205,219,233,.85),transparent 78%)}
 .schema svg{max-width:320px}
 .deux{gap:24px}
